@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+/*
+ * GRIINCOM ONE design tokens.
+ * Extracted from griincom.co.ke (Elementor globals):
+ *   primary #038C25 · secondary #6FBF83 · accent #EF9F27 · text #2E3132
+ *   deep green #2F532E · mint #D4E9D6 · warm grey #B4B2A9
+ * Headings: Poppins (site primary font). Body: Inter (site text font).
+ */
+@theme {
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: Poppins, 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Griincom green */
+  --color-brand-50: #eef7f0;
+  --color-brand-100: #d4e9d6;
+  --color-brand-200: #acd6b4;
+  --color-brand-300: #6fbf83;
+  --color-brand-400: #3aa457;
+  --color-brand-500: #12963a;
+  --color-brand-600: #038c25;
+  --color-brand-700: #037420;
+  --color-brand-800: #0d5a22;
+  --color-brand-900: #1d3b27;
+  --color-brand-950: #13281a;
+
+  /* Harvest amber (accent — use sparingly) */
+  --color-amber-50: #fdf6ea;
+  --color-amber-100: #fbe8c8;
+  --color-amber-200: #f6d08f;
+  --color-amber-400: #f0b04f;
+  --color-amber-500: #ef9f27;
+  --color-amber-600: #d4891a;
+  --color-amber-700: #a86a0c;
+  --color-amber-800: #835208;
+
+  /* Warm neutrals */
+  --color-canvas: #f6f7f3;
+  --color-surface: #ffffff;
+  --color-sunken: #eff1ec;
+  --color-line: #e3e6df;
+  --color-line-strong: #cfd5cc;
+  --color-ink: #1f2a23;
+  --color-ink-2: #3d4842;
+  --color-muted: #5f6a63;
+  --color-subtle: #87918a;
+  --color-stone: #b4b2a9;
+
+  /* Functional status */
+  --color-danger-50: #fbefed;
+  --color-danger-100: #f5d7d2;
+  --color-danger-600: #b93a2b;
+  --color-danger-700: #9a2d20;
+  --color-info-50: #edf3fb;
+  --color-info-100: #d6e4f6;
+  --color-info-600: #2b62a8;
+  --color-info-700: #224f88;
+  --color-violet-50: #f2f0fb;
+  --color-violet-100: #e2ddf6;
+  --color-violet-600: #5d4bb0;
+  --color-violet-700: #4a3b8f;
+  --color-teal-50: #ebf6f5;
+  --color-teal-100: #cfe9e6;
+  --color-teal-600: #0f7c74;
+  --color-teal-700: #0b6059;
+
+  /* Chart series (validated for colour-vision deficiency) */
+  --color-series-1: #147a35;
+  --color-series-2: #e9a13b;
+  --color-series-3: #a8475f;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(20 40 26 / 0.05), 0 1px 1px rgb(20 40 26 / 0.03);
+  --shadow-pop: 0 12px 32px -8px rgb(20 40 26 / 0.22), 0 2px 6px rgb(20 40 26 / 0.08);
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-slide-up: slide-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-left: slide-left 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-left {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    opacity: 0.5;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Recharts: keep axis/grid recessive */
+.recharts-cartesian-grid line {
+  stroke: var(--color-line);
+}
+.recharts-text {
+  fill: var(--color-muted);
+  font-size: 12px;
+}
+.recharts-tooltip-cursor {
+  fill: rgb(20 122 53 / 0.06);
+}
+
+/* Print-friendly reports */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  main {
+    padding: 0 !important;
+  }
+}
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
